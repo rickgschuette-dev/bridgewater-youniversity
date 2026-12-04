@@ -81,7 +81,7 @@
   var classFixed = el('div', { id: 'ety-class-fixed', 'class': 'ety-fixed', hidden: '' });
   var msgIn = el('textarea', { id: 'ety-message', placeholder: 'Type your question or note here', required: '', maxlength: '4000' });
   var trap = el('input', { id: 'ety-website', name: 'website', type: 'text', tabindex: '-1', autocomplete: 'off' });
-  var sendBtn = el('button', { type: 'submit', 'class': 'ety-send', text: 'Send to Teacher' });
+  var sendBtn = el('button', { type: 'submit', 'class': 'ety-send', text: 'Send' });
   var status = el('p', { 'class': 'ety-status', role: 'status', 'aria-live': 'polite' });
 
   var classField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-class', text: 'Class' }), classSel, classFixed]);
