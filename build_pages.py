@@ -1090,7 +1090,7 @@ PAGES = [
         """
         <div class="home-landing">
           <h2 class="home-welcome">Welcome to Bridgewater YOU Winter Semester &rsquo;27</h2>
-          <p class="home-lead">Classes and conversation, taught by residents for
+          <p class="home-lead">Classes and conversation, led by residents for
           residents &mdash; with no tests, no grades, and no pressure. Whether you
           wish to learn something new, share a lifetime of expertise, or simply
           meet the neighbors beside you, there is a seat for you.</p>
@@ -1123,7 +1123,7 @@ PAGES = [
         "Class Discussion",
         "Teacher updates and classmate conversation",
         """
-        <p class="cd-lede">Choose your teacher to read class updates and join the discussion.</p>
+        <p class="cd-lede">Choose your class leader to read class updates and join the discussion.</p>
         <div id="cd-app" data-page="index"><p class="cd-status" role="status">Loading teachers&hellip;</p></div>
         """,
     ),
