@@ -1424,3 +1424,17 @@ main:has(.home-ff) .home-landing {
     width: auto;
   }
 }
+
+/* Phones: all menu tabs share one row (the menu has at most four tabs since the
+   Winter Semester '27 tab was retired in December 2026). */
+@media (max-width: 720px) {
+  .site-nav li { flex: 1 1 0; min-width: 0; }
+}
+
+/* Hidden menu tabs (December 2026): the Info Updates and Watch Live pages still
+   exist at their addresses; only their menu tabs are hidden. To show a tab
+   again, delete its line below. */
+.site-nav li:has(> a[href$="info-updates.html"]),
+.site-nav li:has(> a[href$="watch-live.html"]) {
+  display: none;
+}

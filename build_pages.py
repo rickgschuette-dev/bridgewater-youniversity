@@ -42,7 +42,6 @@ def build_watch_live_body():
 
 NAV_ITEMS = [
     ("Home", "index.html", "home"),
-    ("Winter Semester &rsquo;27", "winter-semester.html", "book"),
     ("Info Updates", "info-updates.html", "music"),
     ("Watch Live", "watch-live.html", "video"),
     ("Join Our Admin", "forum.html", "speech"),
@@ -1118,12 +1117,6 @@ PAGES = [
         "Class Schedule",
         "Class Schedule and Room Locations",
         build_schedule_body(),
-    ),
-    (
-        "winter-semester.html",
-        "Winter Semester &rsquo;27",
-        "January 11 through early March 2027",
-        HUB_TILES,
     ),
     (
         "class-discussion.html",

@@ -16,6 +16,22 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# The Winter Semester '27 hub page was retired in December 2026: its tiles were
+# identical to the Home page's. Old links, bookmarks and phone shortcuts to it
+# now go to the Home page. force = true applies this even though the old file
+# winter-semester.html is still in the folder.
+[[redirects]]
+  from = "/winter-semester"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/winter-semester.html"
+  to = "/"
+  status = 301
+  force = true
+
 # Keep the alternate Rick class-discussion address behind the protected portal.
 [[redirects]]
   from = "/class-discussion/rick-schuette"
