@@ -155,7 +155,7 @@
     fetch(api("login"), {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ password: password.value })
+      body: JSON.stringify({ password: password.value, remember: document.getElementById("class-remember").checked })
     }).then(function (response) {
       return response.json().then(function (data) {
         if (!response.ok) throw new Error(data.error || "Unable to enter the portal.");

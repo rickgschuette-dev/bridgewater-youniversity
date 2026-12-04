@@ -9,6 +9,17 @@ const ROSTER_CSV_URL = "https://docs.google.com/spreadsheets/d/1kIgiwfR0OZMovRl5
 const COOKIE_PREFIX = "bwu_class_";
 const SESSION_SECONDS = 60 * 60 * 12;
 
+// "Stay signed in on this device": when the box is ticked, the sign-in lasts
+// until the end of the Winter '27 semester instead of 12 hours. Change this
+// date each semester. If the date has already passed, the box has no effect
+// and sign-ins last the normal 12 hours.
+const REMEMBER_UNTIL = Date.parse("2027-03-15T23:59:59-04:00");
+
+function sessionSeconds(remember) {
+  const untilEnd = Math.floor((REMEMBER_UNTIL - Date.now()) / 1000);
+  return remember && untilEnd > SESSION_SECONDS ? untilEnd : SESSION_SECONDS;
+}
+
 function env(name) {
   return globalThis.Netlify?.env?.get?.(name) || process.env[name] || "";
 }
@@ -118,10 +129,11 @@ function validSession(req, secret, teacher, course) {
   return received.length === expected.length && timingSafeEqual(received, expected);
 }
 
-function sessionCookie(secret, teacher, course) {
+function sessionCookie(secret, teacher, course, remember) {
   const name = cookieName(teacher, course);
-  const expiresAt = String(Date.now() + SESSION_SECONDS * 1000);
-  return `${name}=${expiresAt}.${sessionSignature(name, expiresAt, secret)}; Path=/; Max-Age=${SESSION_SECONDS}; HttpOnly; Secure; SameSite=Lax`;
+  const seconds = sessionSeconds(remember);
+  const expiresAt = String(Date.now() + seconds * 1000);
+  return `${name}=${expiresAt}.${sessionSignature(name, expiresAt, secret)}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`;
 }
 
 function clearCookie(teacher, course) {
@@ -160,7 +172,7 @@ async function login(req, teacher, course, secret) {
   const expected = Buffer.from(expectedPassword(teacher));
   const matches = supplied.length === expected.length && timingSafeEqual(supplied, expected);
   if (!matches) return json({ error: "That password is not correct. Please try again." }, 401);
-  return json({ ok: true }, 200, { "set-cookie": sessionCookie(secret, teacher, course) });
+  return json({ ok: true }, 200, { "set-cookie": sessionCookie(secret, teacher, course, body?.remember === true) });
 }
 
 export default async (req) => {

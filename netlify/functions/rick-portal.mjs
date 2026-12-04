@@ -14,6 +14,17 @@ const ROSTER_CSV_URL = "https://docs.google.com/spreadsheets/d/1kIgiwfR0OZMovRl5
 const COOKIE_PREFIX = "bwu_rick_";
 const SESSION_SECONDS = 60 * 60 * 12;
 
+// "Stay signed in on this device": when the box is ticked, the sign-in lasts
+// until the end of the Winter '27 semester instead of 12 hours. Change this
+// date each semester. If the date has already passed, the box has no effect
+// and sign-ins last the normal 12 hours.
+const REMEMBER_UNTIL = Date.parse("2027-03-15T23:59:59-04:00");
+
+function sessionSeconds(remember) {
+  const untilEnd = Math.floor((REMEMBER_UNTIL - Date.now()) / 1000);
+  return remember && untilEnd > SESSION_SECONDS ? untilEnd : SESSION_SECONDS;
+}
+
 const CLASSES = [
   // Older discussion records used "Western" in the title. Keep it as a
   // read-only alias so those records continue to match the official title.
@@ -110,10 +121,11 @@ function validSession(req, secret, course) {
   return received.length === expected.length && timingSafeEqual(received, expected);
 }
 
-function sessionCookie(secret, course) {
-  const expiresAt = String(Date.now() + SESSION_SECONDS * 1000);
+function sessionCookie(secret, course, remember) {
+  const seconds = sessionSeconds(remember);
+  const expiresAt = String(Date.now() + seconds * 1000);
   const name = cookieName(course);
-  return `${name}=${expiresAt}.${sessionSignature(name, expiresAt, secret)}; Path=/; Max-Age=${SESSION_SECONDS}; HttpOnly; Secure; SameSite=Lax`;
+  return `${name}=${expiresAt}.${sessionSignature(name, expiresAt, secret)}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`;
 }
 
 function clearCookie(course) {
@@ -128,7 +140,7 @@ async function login(req, password, secret, course) {
   const received = Buffer.from(supplied);
   const matches = received.length === expected.length && timingSafeEqual(received, expected);
   if (!matches) return json({ error: "That password is not correct. Please try again." }, 401);
-  return json({ ok: true, course: course.title }, 200, { "set-cookie": sessionCookie(secret, course) });
+  return json({ ok: true, course: course.title }, 200, { "set-cookie": sessionCookie(secret, course, body?.remember === true) });
 }
 
 async function rosterData(course) {
