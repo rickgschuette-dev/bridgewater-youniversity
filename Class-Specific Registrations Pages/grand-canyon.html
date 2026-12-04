@@ -47,6 +47,16 @@
   footer { background: #0B2A5C; color: #FBF3E5; padding: 20px 16px; font-family: system-ui, sans-serif; font-size: 15px; }
   .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
   footer a { color: #FBF3E5; }
+  /* Wide screens (721px and up): content spans the full window like the main site's
+     banner, with a 40px margin each side on large screens. Long paragraphs keep a
+     readable width. Phones and tablets are untouched. Added December 2026. */
+  @media (min-width: 721px) {
+    .header-inner, .wrap, .footer-inner { max-width: none; }
+    form { max-width: none; }
+  }
+  @media (min-width: 1100px) {
+    header, main, footer { padding-left: 40px; padding-right: 40px; }
+  }
 </style>
 </head>
 <body>

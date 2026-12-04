@@ -75,7 +75,7 @@
   // ---------- build the box ----------
   var nameIn = el('input', { id: 'ety-name', type: 'text', autocomplete: 'name', placeholder: 'First and last name', required: '' });
   var emailIn = el('input', { id: 'ety-email', type: 'email', autocomplete: 'email', placeholder: 'name@example.com', required: '' });
-  var teacherSel = el('select', { id: 'ety-teacher', required: '' }, [el('option', { value: '', text: 'Loading teachers…' })]);
+  var teacherSel = el('select', { id: 'ety-teacher', required: '' }, [el('option', { value: '', text: 'Loading class leaders…' })]);
   var teacherFixed = el('div', { id: 'ety-teacher-fixed', 'class': 'ety-fixed', hidden: '' });
   var classSel = el('select', { id: 'ety-class' }, [el('option', { value: '', text: 'Choose the class…' })]);
   var classFixed = el('div', { id: 'ety-class-fixed', 'class': 'ety-fixed', hidden: '' });
@@ -87,12 +87,12 @@
   var classField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-class', text: 'Class' }), classSel, classFixed]);
   var teacherField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-teacher', text: 'Class Leader' }), teacherSel, teacherFixed]);
   var form = el('form', { 'class': 'ety-form', novalidate: '' }, [
-    el('p', { 'class': 'ety-lead', text: 'Questions about a class? Send a note and your teacher will reply to you directly.' }),
+    el('p', { 'class': 'ety-lead', text: 'Questions about a class? Send a note and your class leader will reply to you directly.' }),
     el('div', { 'class': 'ety-row' }, [field('Your name', nameIn), field('Your email', emailIn), teacherField, classField]),
     el('div', { 'class': 'ety-msgrow' }, [field('Your message', msgIn), sendBtn]),
     el('div', { 'class': 'ety-trap', 'aria-hidden': 'true' }, [el('label', { 'for': 'ety-website', text: 'Website' }), trap]),
     status,
-    el('p', { 'class': 'ety-note', text: 'Your teacher’s email address is never shown on this website.' })
+    el('p', { 'class': 'ety-note', text: 'Your class leader’s email address is never shown on this website.' })
   ]);
   var toggle = el('button', { type: 'button', 'class': 'ety-toggle', 'aria-expanded': 'false', 'aria-controls': 'ety-body', text: '✉  Email Your Class Leader' });
   var body = el('div', { id: 'ety-body', 'class': 'ety-body' }, [form]);
@@ -113,7 +113,7 @@
   var teachers = {}; // slug -> { name, classes: [title] }
   function fillClasses(t) {
     classSel.textContent = '';
-    if (!t) { classSel.appendChild(el('option', { value: '', text: 'Choose your teacher first' })); return; }
+    if (!t) { classSel.appendChild(el('option', { value: '', text: 'Choose your class leader first' })); return; }
     if (t.classes.length !== 1) classSel.appendChild(el('option', { value: '', text: 'Choose the class…' }));
     t.classes.forEach(function (title) {
       var o = el('option', { value: title, text: title });
@@ -153,7 +153,7 @@
       }
     } else {
       teacherSel.textContent = '';
-      teacherSel.appendChild(el('option', { value: '', text: 'Choose your teacher…' }));
+      teacherSel.appendChild(el('option', { value: '', text: 'Choose your class leader…' }));
       Object.keys(teachers).sort(function (a, b) { return teachers[a].name.localeCompare(teachers[b].name); })
         .forEach(function (s) { teacherSel.appendChild(el('option', { value: s, text: teachers[s].name })); });
       fillClasses(null);
@@ -175,11 +175,11 @@
     };
     box.classList.remove('ety-ok');
     if (!payload.name || !payload.email || !payload.teacher || !payload.message) {
-      status.textContent = 'Please fill in your name, your email, the teacher and your message.';
+      status.textContent = 'Please fill in your name, your email, the class leader and your message.';
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-      status.textContent = 'Please check your email address. Your teacher needs it to reply to you.';
+      status.textContent = 'Please check your email address. Your class leader needs it to reply to you.';
       emailIn.focus();
       return;
     }

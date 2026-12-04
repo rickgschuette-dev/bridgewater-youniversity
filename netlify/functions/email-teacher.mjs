@@ -60,7 +60,7 @@ export default async (req) => {
     return json({ ok: false, error: "Please fill in every box before sending." }, 400);
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email)) {
-    return json({ ok: false, error: "Please check your email address. Your teacher needs it to reply to you." }, 400);
+    return json({ ok: false, error: "Please check your email address. Your class leader needs it to reply to you." }, 400);
   }
 
   try {
