@@ -1089,7 +1089,7 @@ PAGES = [
         "Connecting Friends &middot; Enriching Lives",
         """
         <div class="home-landing">
-          <h2>Welcome to Bridgewater YOU</h2>
+          <h2 class="home-welcome">Welcome to Bridgewater YOU Winter Semester &rsquo;27</h2>
           <p class="home-lead">Classes and conversation, taught by residents for
           residents &mdash; with no tests, no grades, and no pressure. Whether you
           wish to learn something new, share a lifetime of expertise, or simply

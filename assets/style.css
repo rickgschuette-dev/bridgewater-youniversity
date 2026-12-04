@@ -1439,3 +1439,9 @@ main:has(.home-ff) .home-landing {
 .site-nav li:has(> a[href*="watch-live"]) {
   display: none;
 }
+
+/* Home page welcome heading: one line on computers (900px and wider); on
+   phones and small tablets it wraps so it never runs off the screen. */
+@media (min-width: 900px) {
+  .home-landing h2.home-welcome { white-space: nowrap; }
+}
