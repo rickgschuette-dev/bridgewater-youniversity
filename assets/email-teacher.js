@@ -78,15 +78,17 @@
   var teacherSel = el('select', { id: 'ety-teacher', required: '' }, [el('option', { value: '', text: 'Loading teachers…' })]);
   var teacherFixed = el('div', { id: 'ety-teacher-fixed', 'class': 'ety-fixed', hidden: '' });
   var classSel = el('select', { id: 'ety-class' }, [el('option', { value: '', text: 'Choose the class…' })]);
+  var classFixed = el('div', { id: 'ety-class-fixed', 'class': 'ety-fixed', hidden: '' });
   var msgIn = el('textarea', { id: 'ety-message', placeholder: 'Type your question or note here', required: '', maxlength: '4000' });
   var trap = el('input', { id: 'ety-website', name: 'website', type: 'text', tabindex: '-1', autocomplete: 'off' });
   var sendBtn = el('button', { type: 'submit', 'class': 'ety-send', text: 'Send to Teacher' });
   var status = el('p', { 'class': 'ety-status', role: 'status', 'aria-live': 'polite' });
 
+  var classField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-class', text: 'Class' }), classSel, classFixed]);
   var teacherField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-teacher', text: 'Teacher' }), teacherSel, teacherFixed]);
   var form = el('form', { 'class': 'ety-form', novalidate: '' }, [
     el('p', { 'class': 'ety-lead', text: 'Questions about a class? Send a note and your teacher will reply to you directly.' }),
-    el('div', { 'class': 'ety-row' }, [field('Your name', nameIn), field('Your email', emailIn), teacherField, field('Class', classSel)]),
+    el('div', { 'class': 'ety-row' }, [field('Your name', nameIn), field('Your email', emailIn), teacherField, classField]),
     el('div', { 'class': 'ety-msgrow' }, [field('Your message', msgIn), sendBtn]),
     el('div', { 'class': 'ety-trap', 'aria-hidden': 'true' }, [el('label', { 'for': 'ety-website', text: 'Website' }), trap]),
     status,
@@ -141,6 +143,14 @@
       teacherFixed.textContent = mine.name;
       teacherField.querySelector('label').removeAttribute('for');
       fillClasses(mine);
+      // Inside one class's portal the class is known, so it is locked in
+      // (shown as plain text) and the student cannot pick a different class.
+      if (classSlug && classSel.value) {
+        classSel.hidden = true;
+        classFixed.hidden = false;
+        classFixed.textContent = classSel.value;
+        classField.querySelector('label').removeAttribute('for');
+      }
     } else {
       teacherSel.textContent = '';
       teacherSel.appendChild(el('option', { value: '', text: 'Choose your teacher…' }));
