@@ -1,0 +1,91 @@
+/* Bridgewater YOU - "Email Your Teacher" box (see assets/email-teacher.js). */
+.ety {
+  background: #fff;
+  border: 1px solid #e6d9bf;
+  border-left: 6px solid var(--gold, #C78F14);
+  border-radius: 6px;
+  padding: 22px 26px;
+  margin: 0 0 34px;
+  box-shadow: 0 2px 10px rgba(11, 42, 92, .08);
+  text-align: left;
+}
+.ety h2 {
+  margin: 0 0 4px;
+  color: var(--navy, #0B2A5C);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ety-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--navy, #0B2A5C);
+  color: var(--gold, #C78F14);
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.ety .ety-lead { margin: 0 0 16px; color: #5a6577; font-size: 1.1rem; max-width: none; }
+.ety-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 16px; margin-bottom: 14px; }
+.ety-msgrow { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; }
+.ety label { display: block; font-weight: 700; color: var(--navy, #0B2A5C); font-size: 1.1rem; margin-bottom: 6px; }
+.ety input, .ety select, .ety textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 12px;
+  border: 1px solid #7b8794;
+  border-radius: 5px;
+  background: #fff;
+  color: #1a1a1a;
+}
+.ety textarea { min-height: 92px; resize: vertical; }
+.ety-fixed {
+  padding: 12px;
+  border-radius: 5px;
+  background: var(--cream, #FBF3E5);
+  border: 1px solid #e6d9bf;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy, #0B2A5C);
+}
+.ety-send, .ety-toggle {
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 16px 34px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold, #C78F14);
+  color: var(--navy-dark, #081f45);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ety-send:hover, .ety-toggle:hover, .ety-send:focus-visible, .ety-toggle:focus-visible { background: #b07d0f; }
+.ety-send:disabled { opacity: .65; cursor: wait; }
+.ety .ety-status { margin: 12px 0 0; font-size: 1.15rem; font-weight: 700; color: #9b1c1c; max-width: none; }
+.ety.ety-ok .ety-status { color: #1d6b2f; }
+.ety .ety-status:empty { display: none; }
+.ety .ety-note { margin: 10px 0 0; font-size: 1rem; color: #5a6577; max-width: none; }
+.ety-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ety-toggle { display: none; }
+
+/* Tablets: the four short boxes sit two per row. */
+@media (max-width: 1000px) {
+  .ety-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* Phones: one large button; the form opens beneath it when tapped. */
+@media (max-width: 720px) {
+  .ety { padding: 14px; border-left-width: 6px; }
+  .ety h2 { display: none; }
+  .ety-toggle { display: block; width: 100%; }
+  .ety-body { display: none; }
+  .ety.ety-open .ety-body { display: block; margin-top: 16px; }
+  .ety-row, .ety-msgrow { grid-template-columns: 1fr; }
+  .ety-send { width: 100%; }
+}
