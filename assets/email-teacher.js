@@ -85,7 +85,7 @@
   var status = el('p', { 'class': 'ety-status', role: 'status', 'aria-live': 'polite' });
 
   var classField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-class', text: 'Class' }), classSel, classFixed]);
-  var teacherField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-teacher', text: 'Teacher' }), teacherSel, teacherFixed]);
+  var teacherField = el('div', { 'class': 'ety-field' }, [el('label', { 'for': 'ety-teacher', text: 'Class Leader' }), teacherSel, teacherFixed]);
   var form = el('form', { 'class': 'ety-form', novalidate: '' }, [
     el('p', { 'class': 'ety-lead', text: 'Questions about a class? Send a note and your teacher will reply to you directly.' }),
     el('div', { 'class': 'ety-row' }, [field('Your name', nameIn), field('Your email', emailIn), teacherField, classField]),
