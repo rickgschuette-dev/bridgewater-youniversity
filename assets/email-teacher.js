@@ -1,4 +1,4 @@
-/* Bridgewater YOU - "Email Your Teacher" box.
+/* Bridgewater YOU - "Email Your Class Leader" box.
  * Shown at the top of the Class Discussion, Seminar Discussion and class portal pages.
  * On a teacher's own page the teacher is filled in already; elsewhere the resident
  * chooses the teacher from a list. Teacher and class names come from the public
@@ -94,10 +94,10 @@
     status,
     el('p', { 'class': 'ety-note', text: 'Your teacher’s email address is never shown on this website.' })
   ]);
-  var toggle = el('button', { type: 'button', 'class': 'ety-toggle', 'aria-expanded': 'false', 'aria-controls': 'ety-body', text: '✉  Email Your Teacher' });
+  var toggle = el('button', { type: 'button', 'class': 'ety-toggle', 'aria-expanded': 'false', 'aria-controls': 'ety-body', text: '✉  Email Your Class Leader' });
   var body = el('div', { id: 'ety-body', 'class': 'ety-body' }, [form]);
   var box = el('section', { id: 'ety', 'class': 'ety', 'aria-labelledby': 'ety-h' }, [
-    el('h2', { id: 'ety-h' }, [el('span', { 'class': 'ety-icon', 'aria-hidden': 'true', text: '✉' }), document.createTextNode('Email Your Teacher')]),
+    el('h2', { id: 'ety-h' }, [el('span', { 'class': 'ety-icon', 'aria-hidden': 'true', text: '✉' }), document.createTextNode('Email Your Class Leader')]),
     toggle, body
   ]);
   main.insertBefore(box, main.firstChild);
@@ -105,7 +105,7 @@
   toggle.addEventListener('click', function () {
     var open = box.classList.toggle('ety-open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.textContent = open ? 'Close' : '✉  Email Your Teacher';
+    toggle.textContent = open ? 'Close' : '✉  Email Your Class Leader';
     if (open) nameIn.focus();
   });
 

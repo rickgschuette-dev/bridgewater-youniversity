@@ -1,6 +1,6 @@
 // netlify/functions/email-teacher.mjs
 //
-// "Email Your Teacher" relay. The box on the Class Discussion, Seminar
+// "Email Your Class Leader" relay. The box on the Class Discussion, Seminar
 // Discussion and class portal pages posts here; this function checks the
 // message and passes it to the BWU_EmailTeacher Google Apps Script, which
 // looks up the teacher's address on the private "Teacher Emails" tab and
@@ -39,7 +39,7 @@ async function followRedirects(response, hopsLeft) {
 export default async (req) => {
   if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405);
   if (!APPS_SCRIPT_URL.startsWith("https://script.google.com/")) {
-    return json({ ok: false, error: "Email Your Teacher is not set up yet. Please try again soon." }, 503);
+    return json({ ok: false, error: "Email Your Class Leader is not set up yet. Please try again soon." }, 503);
   }
 
   let data;
