@@ -1433,8 +1433,9 @@ main:has(.home-ff) .home-landing {
 
 /* Hidden menu tabs (December 2026): the Info Updates and Watch Live pages still
    exist at their addresses; only their menu tabs are hidden. To show a tab
-   again, delete its line below. */
-.site-nav li:has(> a[href$="info-updates.html"]),
-.site-nav li:has(> a[href$="watch-live.html"]) {
+   again, delete its line below. The match ignores ".html" because Netlify
+   removes it from links when the site is published. */
+.site-nav li:has(> a[href*="info-updates"]),
+.site-nav li:has(> a[href*="watch-live"]) {
   display: none;
 }
