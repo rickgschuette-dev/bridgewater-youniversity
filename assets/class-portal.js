@@ -69,7 +69,7 @@
     var label = course.title;
     document.title = label + " | " + teacher.name + " | Bridgewater YOU";
     loginTitle.textContent = label + " Class Portal";
-    loginSubtitle.textContent = "For enrolled students and teachers";
+    loginSubtitle.hidden = true; // the heading above already names the class
     privateTitle.textContent = label;
   }
 

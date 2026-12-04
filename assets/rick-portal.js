@@ -27,7 +27,7 @@
     return;
   }
 
-  document.getElementById("rick-course-subtitle").textContent = course.title + " — for enrolled students and teachers";
+  document.getElementById("rick-course-subtitle").textContent = course.title;
   document.getElementById("rick-private-title").textContent = course.title;
   document.title = course.title + " | Rick Schuette | Bridgewater YOU";
 
