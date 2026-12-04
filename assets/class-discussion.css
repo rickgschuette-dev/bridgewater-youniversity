@@ -1,6 +1,23 @@
 /* Bridgewater YOU - Class Discussion pages. Every class here starts with "cd-" so it cannot affect other pages.
    Colours come from the site's own variables (--navy, --gold, --cream, --white, --navy-dark). */
-.cd-lede { margin: 0 0 24px; color: #5a6577; }
+/* Instruction line on Class Discussion and Seminar Discussion: large, bold and
+   set in a callout so it is the first thing a reader notices (55+ audience). */
+.cd-lede {
+  margin: 8px 0 28px;
+  padding: 18px 24px;
+  background: var(--navy, #0B2A5C);
+  border-left: 8px solid var(--gold, #C78F14);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+main p.cd-lede { max-width: none; }
+.cd-lede::after { content: " \2193"; color: var(--gold, #C78F14); font-size: 1.2em; }
+@media (max-width: 600px) {
+  .cd-lede { font-size: 1.25rem; padding: 14px 16px; }
+}
 .cd-back { display: inline-block; margin-bottom: 4px; font-size: 1.1rem; color: var(--navy); }
 .cd-back:hover { color: var(--gold); }
 
