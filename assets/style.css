@@ -1381,3 +1381,46 @@ main:has(.home-ff) .home-landing {
 .submit-button:disabled:hover {
   background: #6b7280;
 }
+
+/* ---------- Wide screens: page content matches the banner's width ---------- */
+/* Added December 2026. On screens wider than a phone (721px and up), page
+   content stretches across the whole window, like the banner (with a 40px
+   margin on each side from 1100px up). Paragraph text keeps a comfortable reading width so
+   eyes do not lose their place on very long lines. Phones are untouched. */
+@media (min-width: 721px) {
+  main,
+  main:has(#registration-form),
+  main:has(.sched-page) {
+    max-width: none;
+  }
+  main p {
+    max-width: 75ch;
+  }
+  /* centered one-line items stay centered; the semester line spans the box */
+  main p.home-screen-links {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  main p.home-semester {
+    max-width: none;
+  }
+}
+
+/* On wide screens, tile grids use the extra width: as many tiles across
+   as fit (each at least 300px wide), instead of a fixed two columns. */
+@media (min-width: 1100px) {
+  main,
+  main:has(#registration-form),
+  main:has(.sched-page) {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  main .hub-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  main .hub-grid li:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+}
