@@ -894,7 +894,7 @@ footer a {
 }
 
 main:has(.home-ff) {
-  padding-top: 99px;
+  padding-top: 20px;
 }
 
 main:has(.home-ff) h1 {
@@ -1126,7 +1126,7 @@ main:has(.home-ff) .home-landing {
 /* ---------- Home page: red "Add to your phone" link at the top ---------- */
 
 .home-screen-links {
-  margin: 0 0 44px;
+  margin: 0 0 20px;
   font-size: 1.1rem;
   text-align: center;
 }
