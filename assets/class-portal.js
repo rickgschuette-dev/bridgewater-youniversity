@@ -183,7 +183,7 @@
       course = teacher.classes.filter(function (item) { return item.slug === classSlug; })[0];
       if (!course) throw new Error("That class portal could not be found.");
       configureClass();
-      checkSession();
+      showPortal();
     });
   }).catch(function (error) { showError(error.message || "The instructor portal could not be loaded."); });
 })();

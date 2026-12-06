@@ -19,6 +19,7 @@
   var API = "/api/rick-portal?class=" + encodeURIComponent(courseSlug);
 
   if (!course) {
+    login.hidden = false;
     document.getElementById("rick-login-title").textContent = "Class portal not found";
     document.getElementById("rick-course-subtitle").textContent = "Please return to Rick Schuette’s class list and choose a class.";
     message.textContent = "This class portal is not available.";
@@ -134,6 +135,6 @@
       location.href = "/rick-schuette";
     });
   });
-  checkSession();
+  showPortal();
 })();
 

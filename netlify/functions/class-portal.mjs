@@ -196,16 +196,7 @@ export default async (req) => {
   const course = teacher.classes.find((item) => item.slug === courseSlug);
   if (!course) return json({ error: "That class portal could not be found." }, 404);
 
-  const secret = env("CLASS_PORTAL_SESSION_SECRET") || env("RICK_PORTAL_SESSION_SECRET");
-  if (!secret) return json({ error: "The class portal is not configured yet. Please contact Bridgewater YOU." }, 503);
-
-  if (req.method === "POST") {
-    const action = url.searchParams.get("action") || "login";
-    if (action === "logout") return json({ ok: true }, 200, { "set-cookie": clearCookie(teacher, course) });
-    return action === "login" ? login(req, teacher, course, secret) : json({ error: "Unknown request." }, 400);
-  }
   if (req.method !== "GET") return json({ error: "Method not allowed." }, 405);
-  if (!validSession(req, secret, teacher, course)) return json({ error: "Please enter the class password." }, 401);
   try {
     return json(await rosterData(course));
   } catch (error) {

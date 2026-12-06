@@ -285,13 +285,11 @@
 
   // The teacher's "add a file" box.
   function fileBox(slug, cls, onAdded) {
-    var pass = el('input', { type: 'text', id: 'cdp-' + slug, 'class': 'cd-input', autocomplete: 'off' });
     var file = el('input', { type: 'file', id: 'cdf-' + slug, 'class': 'cd-input', accept: '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     var send = el('button', { type: 'button', 'class': 'cd-btn', text: 'Send file' });
     var status = el('p', { 'class': 'cd-upmsg', role: 'status' });
     var body = el('div', { 'class': 'cd-box-body' }, [
-      el('p', { 'class': 'cd-hint', text: 'Choose a PDF or Word file (4 MB or smaller), type the ' + WHO.toLowerCase() + ' passcode, then click Send file. Please do not include student names, phone numbers or email addresses.' }),
-      el('div', { 'class': 'cd-field' }, [el('label', { 'for': 'cdp-' + slug, text: WHO + ' passcode' }), pass]),
+      el('p', { 'class': 'cd-hint', text: 'Choose a PDF or Word file (4 MB or smaller), then click Send file. Please do not include student names, phone numbers or email addresses.' }),
       el('div', { 'class': 'cd-field' }, [el('label', { 'for': 'cdf-' + slug, text: 'File' }), file]),
       send, status
     ]);
@@ -302,7 +300,7 @@
       if (f.size > FILE_MAX) { status.textContent = 'That file is too large. The limit is 4 MB. Please choose a smaller file.'; return; }
       if (!/\.(pdf|docx?)$/i.test(f.name)) { status.textContent = 'Only PDF and Word files (.pdf, .doc, .docx) can be added.'; return; }
       send.disabled = true; status.textContent = 'Sending…';
-      postFiles({ action: 'upload', passcode: pass.value, 'class': slug, file: f }).then(function (res) {
+      postFiles({ action: 'upload', 'class': slug, file: f }).then(function (res) {
         send.disabled = false;
         if (res.ok) {
           status.className = 'cd-upmsg cd-upok';
@@ -389,7 +387,7 @@
 
         var url = formURL(c['Update form link']);
         var det = url ? formBox(WHO + ': post an update',
-          'Enter the ' + WHO.toLowerCase() + ' passcode, then your update. Click directly on the line beneath each question to type. Please do not include student names, phone numbers or email addresses.',
+          'Enter your update below. Click directly on the line beneath each question to type. Please do not include student names, phone numbers or email addresses.',
           url, 'Post an update for ' + displayClassTitle(c.Class), '', '') : null;
 
         var dUrl = formURL(c['Discussion form link']);

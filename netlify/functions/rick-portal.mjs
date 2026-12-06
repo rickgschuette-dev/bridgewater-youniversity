@@ -150,22 +150,12 @@ async function rosterData(course) {
 }
 
 export default async (req) => {
-  const password = env("RICK_PORTAL_PASSWORD");
-  const secret = env("RICK_PORTAL_SESSION_SECRET");
-  if (!password || !secret) return json({ error: "The class portal is not configured yet. Please contact Bridgewater YOU." }, 503);
 
   const courseSlug = new URL(req.url).searchParams.get("class") || "";
   const course = CLASSES.find((item) => item.slug === courseSlug);
   if (!course) return json({ error: "That class portal could not be found." }, 404);
 
-  if (req.method === "POST") {
-    const action = new URL(req.url).searchParams.get("action") || "login";
-    if (action === "logout") return json({ ok: true }, 200, { "set-cookie": clearCookie(course) });
-    return action === "login" ? login(req, password, secret, course) : json({ error: "Unknown request." }, 400);
-  }
-
   if (req.method !== "GET") return json({ error: "Method not allowed." }, 405);
-  if (!validSession(req, secret, course)) return json({ error: "Please enter the portal password." }, 401);
   try {
     return json(await rosterData(course));
   } catch (error) {

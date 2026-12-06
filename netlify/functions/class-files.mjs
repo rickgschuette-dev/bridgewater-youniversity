@@ -4,7 +4,7 @@
 // Lets a teacher attach a PDF or Word file to one of her classes on the Class Discussion pages,
 // and lets anyone who visits the class page open that file. No Google account or app is needed.
 //
-//   POST /api/class-files            teacher adds a file, or removes one (needs the teacher passcode)
+//   POST /api/class-files            adds a file, or removes one (removal needs the teacher passcode)
 //   GET  /api/class-files?class=...  lists the files for one class (public)
 //   GET  /files/<class>/<id>/<name>  opens or downloads one file (public)
 //
@@ -17,7 +17,7 @@
 //   - Most files per class: MAX_FILES_PER_CLASS below.
 //
 // SAFETY CHECKS (each one rejects the upload with a plain message)
-//   passcode, file type by name AND by the first bytes of the file, size, and the number of files per class.
+//   file type by name AND by the first bytes of the file, size, and the number of files per class.
 //   When a file is opened, the server sends the type itself (never the type the uploader claimed).
 
 import { getStore } from "@netlify/blobs";
@@ -102,7 +102,6 @@ async function handleList(url) {
 }
 
 async function handleUpload(form) {
-  if (!samePasscode(form.get("passcode"))) return fail("That passcode is not correct. Please check it and try again.", 403);
   const slug = String(form.get("class") || "");
   if (!SLUG_RE.test(slug)) return fail("Unknown class.", 400);
   const file = form.get("file");
