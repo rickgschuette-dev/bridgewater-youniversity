@@ -83,7 +83,7 @@
       <div class="class-schedule" id="class-schedule">Loading class details&hellip;</div>
       <p class="load-error" id="load-error">We couldn&rsquo;t load the day, time and room just now. Please refresh this page.</p>
       <p class="class-desc">Uncover the story of the Grand Canyon through the rocks, ecosystems, and daring explorers that shaped its past and present. Join us to journey through billions of years of geology, diverse native habitats, and the legendary human expeditions that put this natural wonder on the map. Presented by Susan Speece, writer of published academic paper The Colorado River in the Grand Canyon.</p>
-      <p class="class-full" id="class-full">Class Full.<br>Submit this form to Join the Wait List.</p>
+      <p class="class-full" id="class-full">Class Full.</p>
     </section>
 
     <form name="student-registration" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/Class-Specific%20Registrations%20Pages/grand-canyon-thank-you.html" id="registration-form">
@@ -194,8 +194,9 @@
   }
 
   // Same rule as the main page: the class is full only once the registrations
-  // counted have reached the maximum. If the count cannot be read, the page
-  // behaves as a normal registration.
+  // counted have reached the maximum. When full, the submit button is
+  // disabled and locked -- there is no waiting list. If the count cannot be
+  // read, the page behaves as a normal registration.
   function checkFull(maxSeats) {
     if (!window.fetch) return;
     var controller = window.AbortController ? new AbortController() : null;
@@ -212,7 +213,8 @@
         if (maxSeats - taken <= 0) {
           isFull = true;
           fullEl.className = "class-full show";
-          buttonEl.textContent = "Join the Wait List";
+          buttonEl.textContent = "Class Full";
+          buttonEl.disabled = true;
         }
       })
       .catch(function (err) {
@@ -222,15 +224,18 @@
   }
 
   // Netlify Forms keeps only fields present in the static HTML, so the class
-  // is copied into the two hidden fields (JSON lists, as on the main page)
-  // just before the form is sent. A full class goes in "waitlist", not "classes".
-  // The form is sent in the background to the same Netlify form
-  // (student-registration) and then the visitor is taken to THIS class's own
-  // thank-you page, so every class page shows its own thank-you message.
+  // is copied into the hidden "classes" field (a JSON list, as on the main
+  // page) just before the form is sent. A full class never reaches this
+  // point: the submit button is disabled and the handler below returns
+  // early, so there is no waiting list. The form is sent in the background
+  // to the same Netlify form (student-registration) and then the visitor is
+  // taken to THIS class's own thank-you page, so every class page shows its
+  // own thank-you message.
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    document.getElementById("classes-field").value = JSON.stringify(isFull ? [] : [classValue]);
-    document.getElementById("waitlist-field").value = JSON.stringify(isFull ? [classValue] : []);
+    if (isFull) return; // Class is full: no registration and no waiting list.
+    document.getElementById("classes-field").value = JSON.stringify([classValue]);
+    document.getElementById("waitlist-field").value = JSON.stringify([]);
     var errorEl = document.getElementById("submit-error");
     errorEl.className = "load-error";
     buttonEl.disabled = true;

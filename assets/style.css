@@ -585,10 +585,18 @@ footer a {
   margin-top: 4px;
 }
 
-/* A full class: the box stays clickable. Ticking it joins the waiting list, and the
-   red "Class Full. Join Waiting List" line is what marks the class as full. */
+/* A full class: the checkbox is disabled and the box is locked -- no
+   registration or waiting list is possible. The red "Class Full." line is
+   what marks the class as full. */
 .class-option-full {
-  cursor: pointer;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.class-option input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  background: #e6dfd0;
+  border-color: #b9b2a0;
 }
 
 /* Room name at the end of the schedule line: never split across lines. */

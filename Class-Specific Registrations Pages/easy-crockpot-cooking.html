@@ -92,7 +92,7 @@
       <div class="field"><label for="reg-phone">Phone Number</label><input type="tel" id="reg-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
       <div class="field"><label for="reg-email">Email</label><input type="email" id="reg-email" name="email" autocomplete="email" required></div>
     </div>
-    <p class="class-full" id="class-full">Class Full.<br>Submit this form to Join the Wait List.</p>
+    <p class="class-full" id="class-full">Class Full.</p>
     <button type="submit" id="submit-button">Register</button>
     <p class="error" id="submit-error">We couldn&rsquo;t send your registration just now. Please try again, or contact Rick if this keeps happening.</p>
   </form>
@@ -158,6 +158,7 @@
   }
 
   // The class is full only once the registrations counted have reached the maximum.
+  // When full, the submit button is disabled and locked -- there is no waiting list.
   // If the count cannot be read, the page behaves as a normal registration.
   function checkFull(maxSeats) {
     var controller = window.AbortController ? new AbortController() : null;
@@ -174,7 +175,8 @@
         if (maxSeats - taken <= 0) {
           isFull = true;
           fullEl.className = "class-full show";
-          buttonEl.textContent = "Join the Wait List";
+          buttonEl.textContent = "Class Full";
+          buttonEl.disabled = true;
         }
       })
       .catch(function (err) {
@@ -184,13 +186,15 @@
   }
 
   // Netlify Forms keeps only fields present in the static HTML, so the class is copied
-  // into the two hidden fields (JSON lists, as on the main page) just before the form is sent.
-  // A full class goes in "waitlist", not "classes". The form is sent in the background to the
-  // same Netlify form (student-registration), then the visitor goes to THIS class's thank-you page.
+  // into the hidden "classes" field (a JSON list, as on the main page) just before the form
+  // is sent. A full class never reaches this point: the submit button is disabled and the
+  // handler below returns early, so there is no waiting list. The form is sent in the background
+  // to the same Netlify form (student-registration), then the visitor goes to THIS class's thank-you page.
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    document.getElementById("classes-field").value = JSON.stringify(isFull ? [] : [classValue]);
-    document.getElementById("waitlist-field").value = JSON.stringify(isFull ? [classValue] : []);
+    if (isFull) return; // Class is full: no registration and no waiting list.
+    document.getElementById("classes-field").value = JSON.stringify([classValue]);
+    document.getElementById("waitlist-field").value = JSON.stringify([]);
     var errorEl = document.getElementById("submit-error");
     errorEl.className = "error";
     buttonEl.disabled = true;
