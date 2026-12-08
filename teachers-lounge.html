@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Teachers’ Lounge | Bridgewater YOU</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/teachers-lounge.css">
+</head>
+<body>
+<main class="invitation">
+  <div class="frame" aria-hidden="true"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+  <div class="content">
+    <div class="crest">
+      <svg class="sprig left" viewBox="0 0 110 170" aria-hidden="true"><path d="M97 155 Q30 125 38 17" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><path d="M39 30 Q34 15 46 2 Q48 20 39 30M37 49 Q19 39 21 24 Q36 31 37 49M39 67 Q40 49 53 39 Q54 59 39 67M43 84 Q25 78 20 63 Q38 65 43 84M51 101 Q51 83 66 74 Q65 93 51 101M61 117 Q44 114 36 99 Q55 100 61 117M74 133 Q73 117 88 108 Q88 128 74 133M86 146 Q67 147 57 134 Q76 132 86 146"/></g><path d="M4 158 H105" stroke="currentColor" stroke-width="2"/></svg>
+      <img src="/assets/class-pages-logo.png" alt="Bridgewater YOU">
+      <svg class="sprig right" viewBox="0 0 110 170" aria-hidden="true"><path d="M97 155 Q30 125 38 17" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><path d="M39 30 Q34 15 46 2 Q48 20 39 30M37 49 Q19 39 21 24 Q36 31 37 49M39 67 Q40 49 53 39 Q54 59 39 67M43 84 Q25 78 20 63 Q38 65 43 84M51 101 Q51 83 66 74 Q65 93 51 101M61 117 Q44 114 36 99 Q55 100 61 117M74 133 Q73 117 88 108 Q88 128 74 133M86 146 Q67 147 57 134 Q76 132 86 146"/></g><path d="M4 158 H105" stroke="currentColor" stroke-width="2"/></svg>
+    </div>
+    <h1>The Teachers’ Lounge</h1>
+    <p class="ribbon">Instructor Meet &amp; Mingle</p>
+    <p class="tagline">Connect &bull; Share &bull; Inspire</p>
+    <p class="intro">A casual, welcoming gathering for our instructors to meet one another, receive class materials, share experiences and feel supported as we prepare for our upcoming classes.</p>
+    <div class="details" aria-label="Event details"><span>▣ &nbsp; Tue, Jan 5, 2027</span><span>◷ &nbsp; 6:30–7:30 PM</span><span>⌖ &nbsp; The Café</span></div>
+    <p class="deadline">Please RSVP by Tuesday, December 29, 2026</p>
+    <form name="teachers-lounge-rsvp" method="POST" action="/teachers-lounge-thank-you" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="teachers-lounge-rsvp">
+      <input type="hidden" name="rsvp-event" value="teachers-lounge-2027">
+      <input type="hidden" name="submission-key" id="submission-key" value="">
+      <p class="honeypot"><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Full Name<input type="text" name="full-name" autocomplete="name" placeholder="Jane Smith" required maxlength="120"></label>
+      <div class="fields"><label>Email<input type="email" name="email" autocomplete="email" placeholder="jane@email.com" required maxlength="254"></label><label>Phone<input type="tel" name="phone" autocomplete="tel" placeholder="(321) 555-0100" required maxlength="40"></label></div>
+      <button type="submit">Submit RSVP</button>
+    </form>
+    <p class="closing">Different talents. Shared passion. One community.</p>
+  </div>
+</main>
+<script src="/assets/teachers-lounge.js" defer></script>
+</body>
+</html>
