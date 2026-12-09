@@ -110,6 +110,11 @@ button.cd-link:hover { color: var(--gold); }
 .cd-btn[disabled] { opacity: .6; cursor: default; }
 .cd-upmsg { margin: 10px 0 0; color: #8a2d1b; min-height: 1.2em; }
 .cd-upmsg.cd-upok { color: #1e6b3a; }
+.cd-filefield { position: relative; }
+.cd-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.cd-filefield .cd-pick { display: inline-block; margin: 0; background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
+.cd-file-input:focus-visible + .cd-pick { outline: 3px solid var(--gold); outline-offset: 2px; }
+.cd-picked { display: block; margin-top: 6px; color: var(--navy); font-weight: 600; }
 
 /* "Back to Winter Semester '27" button above each form */
 .cd-backwrap { margin: 0 0 12px; }

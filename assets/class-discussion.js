@@ -285,12 +285,16 @@
 
   // The teacher's "add a file" box.
   function fileBox(slug, cls, onAdded) {
-    var file = el('input', { type: 'file', id: 'cdf-' + slug, 'class': 'cd-input', accept: '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    var file = el('input', { type: 'file', id: 'cdf-' + slug, 'class': 'cd-file-input', accept: '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     var send = el('button', { type: 'button', 'class': 'cd-btn', text: 'Send file' });
     var status = el('p', { 'class': 'cd-upmsg', role: 'status' });
+    // our own button replaces the browser's "Choose File / No file chosen" control; the chosen file's name shows once picked
+    var pick = el('label', { 'for': 'cdf-' + slug, 'class': 'cd-btn cd-pick', text: 'Choose File from File Explorer' });
+    var picked = el('span', { 'class': 'cd-picked' });
+    file.addEventListener('change', function () { picked.textContent = (file.files && file.files[0]) ? file.files[0].name : ''; });
     var body = el('div', { 'class': 'cd-box-body' }, [
       el('p', { 'class': 'cd-hint', text: 'Choose a PDF or Word file (4 MB or smaller), then click Send file. Please do not include student names, phone numbers or email addresses.' }),
-      el('div', { 'class': 'cd-field' }, [el('label', { 'for': 'cdf-' + slug, text: 'File' }), file]),
+      el('div', { 'class': 'cd-field cd-filefield' }, [file, pick, picked]),
       send, status
     ]);
     send.addEventListener('click', function () {
@@ -306,6 +310,7 @@
           status.className = 'cd-upmsg cd-upok';
           status.textContent = 'Your file has been added.';
           file.value = '';
+          picked.textContent = '';
           onAdded();
         } else {
           status.textContent = res.body.error || 'The file could not be added.';
