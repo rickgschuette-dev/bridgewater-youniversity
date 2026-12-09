@@ -2,7 +2,7 @@
   "id": "/index.html",
   "name": "Bridgewater YOU",
   "short_name": "Bridgewater YOU",
-  "description": "Class registration, schedule, teachers and updates for Bridgewater YOU.",
+  "description": "Class registration, schedule, class leaders and updates for Bridgewater YOU.",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",

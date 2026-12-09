@@ -63,7 +63,7 @@ COMMITTEES = [
             "Track attendance and completion",
             "Verify credits and process degree applications",
             "Issue official credit records and completion certificates",
-            "Maintain historical records (teachers, student lists, admin notes, etc.)",
+            "Maintain historical records (class leaders, student lists, admin notes, etc.)",
         ],
     ),
     (
@@ -101,7 +101,7 @@ COMMITTEES = [
         [
             "Plans &amp; executes recognition events",
             "Designs and produces completion certificates",
-            "Coordinates teacher receptions and student celebrations",
+            "Coordinates class leader receptions and student celebrations",
             "Manage graduate lists and photo opportunities",
             "Coordinates with Marketing &amp; Promotions",
         ],
@@ -1069,14 +1069,14 @@ HUB_TILES = """
           <li><a class="hub-tile" href="class-discussion.html">
             <img src="assets/icons/discussion.png" alt="" aria-hidden="true">
             <span class="hub-title">Class Series Discussion</span>
-            <span class="hub-text">Updates from your teacher, and conversation with classmates.</span></a></li>
+            <span class="hub-text">Updates from your class leader, and conversation with classmates.</span></a></li>
           <li><a class="hub-tile" href="seminar-discussion.html">
             <img src="assets/icons/discussion.png" alt="" aria-hidden="true">
             <span class="hub-title">Seminar Discussion</span>
             <span class="hub-text">Updates from seminar leaders, and conversation with attendees.</span></a></li>
           <li><a class="hub-tile" href="teachers.html">
             <img src="assets/icons/coffee.png" alt="" aria-hidden="true">
-            <span class="hub-title">Your Teachers</span>
+            <span class="hub-title">Your Class Leaders</span>
             <span class="hub-text">Meet the instructors and browse the Winter 2027 class catalogue.</span></a></li>
         </ul>
 """
@@ -1121,10 +1121,10 @@ PAGES = [
     (
         "class-discussion.html",
         "Class Discussion",
-        "Teacher updates and classmate conversation",
+        "Class leader updates and classmate conversation",
         """
         <p class="cd-lede">Choose your class leader to read class updates and join the discussion.</p>
-        <div id="cd-app" data-page="index"><p class="cd-status" role="status">Loading teachers&hellip;</p></div>
+        <div id="cd-app" data-page="index"><p class="cd-status" role="status">Loading class leaders&hellip;</p></div>
         """,
     ),
     (
@@ -1162,7 +1162,7 @@ PAGES = [
     ),
     (
         "teachers.html",
-        "Your Teachers",
+        "Your Class Leaders",
         "Meet our instructors",
         build_catalogue_body(),
     ),
@@ -1228,14 +1228,14 @@ PAGES = [
     (
         "teachers-thank-you.html",
         "Thank You",
-        "Teacher sign-up received",
+        "Class leader sign-up received",
         """
         <div class="coming-soon">
           <strong>Thank you for stepping up to teach!</strong> Your class
           proposal has been received. A member of the Curriculum &amp;
           Instructor Coordination committee will be in touch with you soon.
         </div>
-        <p><a href="teachers.html">&larr; Back to Teachers</a></p>
+        <p><a href="teachers.html">&larr; Back to Class Leaders</a></p>
         """,
     ),
     (

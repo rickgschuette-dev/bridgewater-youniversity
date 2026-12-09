@@ -24,8 +24,8 @@
   var DISC_SHOW = 25; // newest messages shown before "Show earlier messages"
   var HOME = SEM ? '/seminar-discussion' : '/class-discussion';
   // wording that differs between the two sections
-  var WHO = SEM ? 'Seminar leader' : 'Teacher';
-  var WHO_LIST = SEM ? 'seminar leaders' : 'teachers';
+  var WHO = SEM ? 'Seminar leader' : 'Class Leader';
+  var WHO_LIST = SEM ? 'seminar leaders' : 'class leaders';
   var WHAT = SEM ? 'seminar' : 'class';
   var WHATS = SEM ? 'seminars' : 'classes';
   var SECTION = SEM ? 'Seminar Discussion' : 'Class Discussion';
