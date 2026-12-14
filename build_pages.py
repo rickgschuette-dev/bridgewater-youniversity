@@ -824,7 +824,7 @@ def _schedule_sessions():
     S.append((_once(1, "Feb 2"), (19, 0), "7:00 p.m.", "Live Visual Astronomy", "Veranda", ""))
     S.append((_weekly(1, "Feb 9", "Feb 23"), (19, 30), "7:30 p.m.", "Surviving an Active Shooter", "Cafe", ""))
     # ---- Wednesday ----
-    S.append((_weekly(2, "Jan 13", "Feb 17"), (10, 0), "10:00 a.m.", "Fundamentals of Art History", "Cafe", ""))
+    S.append((_weekly(2, "Jan 13", "Feb 17"), (10, 0), "10:00 a.m.", "Fundamentals of Art History", "Ballroom A", ""))
     S.append((_weekly(2, "Feb 3", "Feb 24"), (10, 0), "10:00 a.m.", "Ecology, Geology and Early Explorers of the Grand Canyon", "Cafe", ""))
     S.append((_weekly(2, "Jan 13", "Feb 17"), (11, 0), "11:00 a.m.", "Comparative Religions", "Cafe", ""))
     S.append((_weekly(2, "Jan 27", "Feb 10"), (11, 0), "11:00 a.m.", "Navigating Changes in the Second Half of Life", "Craft Room", ""))
@@ -843,7 +843,7 @@ def _schedule_sessions():
     # ---- Friday ----
     S.append((_weekly(4, "Jan 22", "Feb 5"), (14, 0), "2:00 &ndash; 3:30 p.m.", "Card Games You Can Learn In 5 Minutes", "Craft Room", ""))
     # ---- Saturday ----
-    S.append((_once(5, "Jan 23"), (9, 0), "9:00 a.m.", "Birds in Our Backyards", "Theater", ""))
+    S.append((_once(5, "Jan 23"), (9, 0), "9:00 a.m.", "Birds in Our Backyards", "Cafe", ""))
     S.append((_once(5, "Jan 16"), (10, 0), "10:00 a.m.", "Introduction to Astronomy", "Cafe", ""))
     S.append((_once(5, "Jan 23"), (10, 0), "10:00 a.m.", "Florida Fishing", "Cafe", ""))
     S.append((_weekly(5, "Jan 16", "Feb 20"), (10, 0), "10:00 a.m.", "Intermediate Pickleball", "Pickleball Cts", ""))
