@@ -839,7 +839,7 @@ def _schedule_sessions():
     S.append((_weekly(3, "Jan 21", "Feb 25"), (15, 0), "3:00 p.m.", "Learn to Knit", "Cafe", ""))
     S.append((_weekly(3, "Jan 14", "Jan 21"), (16, 0), "4:00 p.m.", "Ping Pong 101", "Aerobics Room", ""))
     S.append((_weekly(3, "Jan 14", "Feb 4"), (17, 0), "5:00 &ndash; 8:00 p.m.", "Beginning Watercolor", "Craft Room", ""))
-    S.append((_weekly(3, "Feb 11", "Mar 4"), (17, 0), "5:00 &ndash; 8:00 p.m.", "Intermediate Watercolor", "Craft Room", ""))
+    S.append((_weekly(3, "Feb 18", "Mar 11"), (17, 0), "5:00 &ndash; 8:00 p.m.", "Intermediate Watercolor", "Craft Room", ""))
     # ---- Friday ----
     S.append((_weekly(4, "Jan 22", "Feb 5"), (14, 0), "2:00 &ndash; 3:30 p.m.", "Card Games You Can Learn In 5 Minutes", "Craft Room", ""))
     # ---- Saturday ----
